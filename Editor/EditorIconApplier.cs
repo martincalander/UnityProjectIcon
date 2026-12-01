@@ -495,11 +495,15 @@ namespace ProjectIcon.Editor
                 throw new InvalidOperationException("A graphics device is required to read this texture.");
 
             RenderTexture previous = RenderTexture.active;
+            bool previousSRGBWrite = GL.sRGBWrite;
             RenderTexture renderTexture = RenderTexture.GetTemporary(icon.width, icon.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             Texture2D readableTexture = null;
 
             try
             {
+                // Unity 7000.0.0a23 honors a disabled sRGB write during Blit, which stores linear values in this
+                // sRGB target and darkens the copy. Enable it for the copy and restore the caller's state.
+                GL.sRGBWrite = true;
                 Graphics.Blit(icon, renderTexture);
                 RenderTexture.active = renderTexture;
 
@@ -509,6 +513,7 @@ namespace ProjectIcon.Editor
             }
             finally
             {
+                GL.sRGBWrite = previousSRGBWrite;
                 RenderTexture.active = previous;
                 RenderTexture.ReleaseTemporary(renderTexture);
 

@@ -17,6 +17,9 @@ All notable changes to this package are documented in this file.
   or texture conversion.
 - Convert RG16 and RG32 textures through the GPU so PNG fallback matches Unity's
   displayed colors instead of filling the missing blue channel with white.
+- Keep the colors of unreadable icon textures when sRGB writes are disabled.
+  Unity 7000.0.0a23 honors that setting during the GPU copy, which made the
+  Player icon image darker.
 
 - Reapply the icon once after a project change instead of restarting the
   two-minute startup retry window on every asset save, and keep the PNG cache.

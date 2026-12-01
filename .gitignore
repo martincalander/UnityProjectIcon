@@ -91,3 +91,6 @@ node_modules/
 # Keep the distributable source and build script under version control.
 !/Native~/
 !/Native~/**
+
+# Unity 7 MSBuild project files generated next to assembly definitions
+*.gen.props
