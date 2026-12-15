@@ -11,6 +11,10 @@ using UnityEngine;
 namespace ProjectIcon.Editor.Tests
 {
     // Opt-in measurements, separate from correctness tests and normal Editor startup.
+#if UNITY_6000_5_OR_NEWER
+    // The allocation counter is fixed and the sink only holds the last measured value.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public static class EditorIconBenchmarks
     {
         const BindingFlags PrivateStatic = BindingFlags.NonPublic | BindingFlags.Static;
